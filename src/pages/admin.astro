@@ -1,18 +1,14 @@
 ---
-import { formatCurrency } from "../lib/utils";
 import "../styles/global.css";
-
-// Client-side only script needs to be handled carefully in Astro
-// We will use script tag for interactions
 ---
 
 <html lang="es">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width" />
-        <title>Panel de Administración | Herbolaria</title>
+        <title>Panel de Administración V2 | Herbolaria</title>
     </head>
-    <body class="bg-primary-50 min-h-screen">
+    <body class="bg-primary-50 min-h-screen font-body">
         <nav class="bg-primary-900 text-primary-50 shadow-md">
             <div
                 class="container mx-auto px-4 py-4 flex justify-between items-center"
@@ -21,24 +17,39 @@ import "../styles/global.css";
                     href="/"
                     class="flex items-center gap-2 font-bold text-xl font-display"
                 >
-                    <span>⚡</span> Ver Catálogo
+                    <span>⚡</span> Ver Sitio Web
                 </a>
                 <span
-                    class="text-sm opacity-80 uppercase tracking-widest text-xs"
+                    class="text-xs uppercase tracking-widest opacity-80 border border-primary-700 px-2 py-1 rounded"
                     >Modo Admin</span
                 >
             </div>
         </nav>
 
         <main class="container mx-auto px-4 py-8">
-            <h1 class="text-3xl font-bold text-primary-900 mb-8 font-display">
-                Administrar Productos
-            </h1>
+            <div class="flex flex-col md:flex-row gap-8 mb-8">
+                <button
+                    id="tabProducts"
+                    class="text-xl font-bold pb-2 border-b-2 border-accent-500 text-primary-900 transition-colors"
+                >
+                    Administrar Productos
+                </button>
+                <button
+                    id="tabContacts"
+                    class="text-xl font-bold pb-2 border-b-2 border-transparent text-primary-400 hover:text-primary-600 transition-colors"
+                >
+                    Solicitudes de Contacto
+                </button>
+            </div>
 
-            <div class="grid lg:grid-cols-2 gap-8">
+            <!-- PRODUCT SECTION -->
+            <section
+                id="productsSection"
+                class="grid lg:grid-cols-2 gap-8 reveal-on-scroll"
+            >
                 <!-- Form Section -->
                 <div
-                    class="bg-white p-6 rounded-xl shadow-md border border-primary-100"
+                    class="bg-white p-6 rounded-xl shadow-md border border-primary-100 h-fit"
                 >
                     <h2
                         class="text-xl font-semibold mb-6 flex items-center gap-2 text-primary-800"
@@ -60,36 +71,35 @@ import "../styles/global.css";
                     </h2>
 
                     <form id="productForm" class="space-y-4">
-                        <div>
-                            <label
-                                class="block text-sm font-medium text-primary-700 mb-1"
-                                >Nombre del Producto</label
-                            >
-                            <input
-                                type="text"
-                                name="nombre"
-                                id="nombreInput"
-                                required
-                                class="w-full rounded-lg border-primary-200 shadow-sm focus:border-primary-500 focus:ring-primary-500 p-2 border bg-surface"
-                                placeholder="Ej: Té de Lavanda"
-                            />
-                        </div>
-
-                        <div>
-                            <label
-                                class="block text-sm font-medium text-primary-700 mb-1"
-                                >Precio (MXN)</label
-                            >
-                            <input
-                                type="number"
-                                name="precio"
-                                id="precioInput"
-                                required
-                                min="0"
-                                step="0.5"
-                                class="w-full rounded-lg border-primary-200 shadow-sm focus:border-primary-500 focus:ring-primary-500 p-2 border bg-surface"
-                                placeholder="0.00"
-                            />
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label
+                                    class="block text-sm font-medium text-primary-700 mb-1"
+                                    >Nombre</label
+                                >
+                                <input
+                                    type="text"
+                                    id="nombreInput"
+                                    required
+                                    class="w-full rounded-lg border-primary-200 shadow-sm focus:border-primary-500 focus:ring-primary-500 p-2 border bg-surface truncate"
+                                    placeholder="Ej: Té de Lavanda"
+                                />
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-medium text-primary-700 mb-1"
+                                    >Precio</label
+                                >
+                                <input
+                                    type="number"
+                                    id="precioInput"
+                                    required
+                                    min="0"
+                                    step="0.5"
+                                    class="w-full rounded-lg border-primary-200 shadow-sm focus:border-primary-500 focus:ring-primary-500 p-2 border bg-surface"
+                                    placeholder="0.00"
+                                />
+                            </div>
                         </div>
 
                         <div>
@@ -98,10 +108,9 @@ import "../styles/global.css";
                                 >Descripción</label
                             >
                             <textarea
-                                name="descripcion"
                                 id="descInput"
                                 required
-                                rows="3"
+                                rows="2"
                                 class="w-full rounded-lg border-primary-200 shadow-sm focus:border-primary-500 focus:ring-primary-500 p-2 border bg-surface"
                                 placeholder="Detalles del producto..."
                             ></textarea>
@@ -110,56 +119,58 @@ import "../styles/global.css";
                         <div>
                             <label
                                 class="block text-sm font-medium text-primary-700 mb-1"
-                                >Imagen del Producto</label
+                                >Imagen</label
                             >
                             <div
-                                class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-primary-200 border-dashed rounded-lg hover:border-primary-500 transition-colors cursor-pointer bg-surface"
+                                class="flex justify-center px-6 pt-5 pb-6 border-2 border-primary-200 border-dashed rounded-lg hover:border-primary-500 transition-colors cursor-pointer bg-surface relative group"
                                 id="dropzone"
                             >
-                                <div class="space-y-1 text-center">
+                                <input
+                                    id="imageUpload"
+                                    type="file"
+                                    accept="image/*"
+                                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                                    required
+                                />
+                                <div class="text-center">
                                     <svg
-                                        class="mx-auto h-12 w-12 text-primary-300"
+                                        class="mx-auto h-12 w-12 text-primary-300 group-hover:text-primary-500 transition-colors"
                                         stroke="currentColor"
                                         fill="none"
                                         viewBox="0 0 48 48"
-                                        aria-hidden="true"
-                                    >
-                                        <path
+                                        ><path
                                             d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
                                             stroke-width="2"
                                             stroke-linecap="round"
-                                            stroke-linejoin="round"></path>
-                                    </svg>
-                                    <div class="flex text-sm text-primary-600">
-                                        <label
-                                            for="imageUpload"
-                                            class="relative cursor-pointer bg-white rounded-md font-medium text-primary-600 hover:text-primary-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary-500"
-                                        >
-                                            <span class="px-1"
-                                                >Sube una imagen</span
-                                            >
-                                            <input
-                                                id="imageUpload"
-                                                name="imagen"
-                                                type="file"
-                                                accept="image/*"
-                                                class="sr-only"
-                                                required
-                                            />
-                                        </label>
-                                        <p class="pl-1">o arrastra y suelta</p>
-                                    </div>
-                                    <p class="text-xs text-primary-400">
-                                        PNG, JPG hasta 5MB
+                                            stroke-linejoin="round"></path></svg
+                                    >
+                                    <p class="text-sm text-primary-600">
+                                        Sube una imagen
                                     </p>
                                 </div>
                             </div>
                         </div>
 
+                        <!-- FAQ BUILDER -->
+                        <div class="border-t border-primary-100 pt-4">
+                            <label
+                                class="block text-sm font-medium text-primary-700 mb-2"
+                                >Preguntas Frecuentes</label
+                            >
+                            <div id="faqList" class="space-y-3 mb-2"></div>
+                            <button
+                                type="button"
+                                id="addFaqBtn"
+                                class="text-sm text-accent-600 hover:text-accent-700 font-medium flex items-center gap-1"
+                            >
+                                + Agregar Pregunta
+                            </button>
+                        </div>
+
                         <button
                             type="submit"
-                            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                             id="submitBtn"
+                            class="w-full py-3 px-4 bg-primary-600 text-white rounded-lg shadow-sm hover:bg-primary-700 font-medium transition-colors disabled:opacity-50"
                         >
                             Guardar Producto
                         </button>
@@ -167,33 +178,34 @@ import "../styles/global.css";
                 </div>
 
                 <!-- Preview Section -->
-                <div class="space-y-6">
-                    <h2 class="text-xl font-semibold text-primary-800">
+                <div>
+                    <h2
+                        class="text-xl font-semibold mb-6 flex items-center gap-2 text-primary-800"
+                    >
                         Vista Previa
                     </h2>
                     <div
-                        class="bg-white rounded-2xl shadow-sm border border-primary-100 overflow-hidden max-w-sm mx-auto transform transition-all hover:scale-105 duration-300"
+                        class="bg-white rounded-2xl shadow-sm border border-primary-100 overflow-hidden max-w-sm mx-auto"
                     >
                         <div class="relative h-64 bg-primary-100">
                             <img
                                 id="previewImage"
-                                src="https://via.placeholder.com/400x300?text=Preview"
-                                alt="Vista previa"
+                                src="https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&q=80&w=800"
                                 class="w-full h-full object-cover"
                             />
                         </div>
                         <div class="p-6">
                             <h3
                                 id="previewTitle"
-                                class="text-xl font-bold text-primary-900 mb-2 truncate font-display"
+                                class="text-xl font-bold text-primary-900 mb-2 font-display"
                             >
                                 Nombre del Producto
                             </h3>
                             <p
                                 id="previewDesc"
-                                class="text-primary-600/80 text-sm mb-6 leading-relaxed line-clamp-2 h-10 font-light"
+                                class="text-primary-600/80 text-sm mb-6 leading-relaxed line-clamp-2"
                             >
-                                Descripción del producto...
+                                Descripción...
                             </p>
                             <div
                                 class="flex items-center justify-between mt-auto pt-4 border-t border-primary-50"
@@ -203,171 +215,441 @@ import "../styles/global.css";
                                     class="text-2xl font-bold text-primary-700 tracking-tight"
                                     >$0.00</span
                                 >
-                                <span
-                                    class="inline-flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg opacity-80 cursor-default shadow-sm"
-                                >
-                                    WhatsApp
-                                </span>
+                            </div>
+                        </div>
+                        <!-- FAQ Preview -->
+                        <div
+                            class="p-4 bg-primary-50/50 border-t border-primary-100"
+                        >
+                            <p
+                                class="text-xs font-bold text-primary-400 uppercase tracking-widest mb-2"
+                            >
+                                FAQs
+                            </p>
+                            <div
+                                id="previewFaqs"
+                                class="space-y-2 text-xs text-primary-600"
+                            >
                             </div>
                         </div>
                     </div>
+                </div>
+            </section>
 
+            <!-- CONTACT SECTION -->
+            <section id="contactsSection" class="hidden animate-fade-in">
+                <div
+                    class="bg-white rounded-xl shadow-md border border-primary-100 overflow-hidden"
+                >
                     <div
-                        id="debugLog"
-                        class="hidden bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-xs overflow-x-auto"
+                        class="p-6 border-b border-primary-100 bg-primary-50 flex justify-between items-center"
                     >
-                        <p>> Ready...</p>
+                        <h2 class="text-xl font-bold text-primary-900">
+                            Mensajes Recibidos
+                        </h2>
+                        <button
+                            id="refreshContacts"
+                            class="text-sm text-primary-600 hover:underline"
+                            >Actualizar</button
+                        >
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead
+                                class="bg-primary-50/50 text-primary-900 font-semibold text-sm"
+                            >
+                                <tr>
+                                    <th class="p-4">Fecha</th>
+                                    <th class="p-4">Nombre</th>
+                                    <th class="p-4">Contacto</th>
+                                    <th class="p-4">Mensaje</th>
+                                    <th class="p-4">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody
+                                id="contactsTableBody"
+                                class="divide-y divide-primary-100 text-sm text-primary-700"
+                            >
+                                <tr>
+                                    <td
+                                        colspan="5"
+                                        class="p-8 text-center text-gray-400"
+                                        >Cargando mensajes...</td
+                                    >
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-            </div>
+            </section>
         </main>
 
         <script>
-            import imageCompression from "browser-image-compression";
+            // @ts-nocheck
             import { supabase } from "../lib/supabase";
+            import imageCompression from "browser-image-compression";
             import { slugify } from "../lib/utils";
 
-            const fileInput = document.getElementById(
-                "imageUpload",
-            ) as HTMLInputElement;
-            const previewImage = document.getElementById(
-                "previewImage",
-            ) as HTMLImageElement;
-            const nameInput = document.getElementById(
-                "nombreInput",
-            ) as HTMLInputElement;
-            const priceInput = document.getElementById(
-                "precioInput",
-            ) as HTMLInputElement;
-            const descInput = document.getElementById(
-                "descInput",
-            ) as HTMLTextAreaElement;
+            console.log("Admin script loaded");
 
-            const previewTitle = document.getElementById("previewTitle");
-            const previewDesc = document.getElementById("previewDesc");
-            const previewPrice = document.getElementById("previewPrice");
-            const debugLog = document.getElementById("debugLog");
-            const form = document.getElementById(
-                "productForm",
-            ) as HTMLFormElement;
-            const submitBtn = document.getElementById(
-                "submitBtn",
-            ) as HTMLButtonElement;
+            // --- TABS LOGIC ---
+            function switchTab(tab) {
+                const productsSec = document.getElementById("productsSection");
+                const contactsSec = document.getElementById("contactsSection");
+                const tabProd = document.getElementById("tabProducts");
+                const tabCont = document.getElementById("tabContacts");
 
-            let compressedFile: File | null = null;
-
-            function log(msg: string) {
-                if (debugLog) {
-                    debugLog.classList.remove("hidden");
-                    const p = document.createElement("p");
-                    p.innerText = `> ${msg}`;
-                    debugLog.appendChild(p);
+                if (tab === "products") {
+                    productsSec?.classList.remove("hidden");
+                    contactsSec?.classList.add("hidden");
+                    tabProd?.classList.add(
+                        "border-accent-500",
+                        "text-primary-900",
+                    );
+                    tabProd?.classList.remove(
+                        "border-transparent",
+                        "text-primary-400",
+                    );
+                    tabCont?.classList.add(
+                        "border-transparent",
+                        "text-primary-400",
+                    );
+                    tabCont?.classList.remove(
+                        "border-accent-500",
+                        "text-primary-900",
+                    );
+                } else {
+                    productsSec?.classList.add("hidden");
+                    contactsSec?.classList.remove("hidden");
+                    tabCont?.classList.add(
+                        "border-accent-500",
+                        "text-primary-900",
+                    );
+                    tabCont?.classList.remove(
+                        "border-transparent",
+                        "text-primary-400",
+                    );
+                    tabProd?.classList.add(
+                        "border-transparent",
+                        "text-primary-400",
+                    );
+                    tabProd?.classList.remove(
+                        "border-accent-500",
+                        "text-primary-900",
+                    );
+                    loadContacts();
                 }
-                console.log(msg);
             }
 
-            // Live Preview Updaters
-            nameInput?.addEventListener("input", (e) => {
-                if (previewTitle)
-                    previewTitle.innerText =
-                        (e.target as HTMLInputElement).value ||
-                        "Nombre del Producto";
-            });
+            const tabProducts = document.getElementById("tabProducts");
+            const tabContacts = document.getElementById("tabContacts");
+            if (tabProducts)
+                tabProducts.addEventListener("click", () =>
+                    switchTab("products"),
+                );
+            if (tabContacts)
+                tabContacts.addEventListener("click", () =>
+                    switchTab("contacts"),
+                );
 
-            descInput?.addEventListener("input", (e) => {
-                if (previewDesc)
-                    previewDesc.innerText =
-                        (e.target as HTMLInputElement).value ||
-                        "Descripción del producto...";
-            });
+            // --- PRODUCT FORM LOGIC ---
+            // @ts-ignore
+            let faqs = [];
 
-            priceInput?.addEventListener("input", (e) => {
-                const val = (e.target as HTMLInputElement).value;
-                if (previewPrice)
-                    previewPrice.innerText = val
-                        ? `$${parseFloat(val).toFixed(2)}`
-                        : "$0.00";
-            });
+            const faqList = document.getElementById("faqList");
+            const previewFaqs = document.getElementById("previewFaqs");
+            const addFaqBtn = document.getElementById("addFaqBtn");
 
-            // Image Compression & Preview
-            fileInput?.addEventListener("change", async (event) => {
-                const file = fileInput.files?.[0];
-                if (!file) return;
+            function renderFaqs() {
+                if (!faqList || !previewFaqs) return;
 
-                log(`Original: ${(file.size / 1024 / 1024).toFixed(2)} MB`);
+                faqList.innerHTML = "";
+                previewFaqs.innerHTML = "";
 
-                const options = {
-                    maxSizeMB: 0.5, // Max 500KB
-                    maxWidthOrHeight: 1200,
-                    useWebWorker: true,
-                };
+                faqs.forEach((faq, index) => {
+                    // Editor
+                    const row = document.createElement("div");
+                    row.className = "flex gap-2 items-start animate-fade-in";
+                    row.innerHTML = `
+                        <div class="flex-1 space-y-2">
+                            <input type="text" placeholder="Pregunta" class="w-full text-sm rounded border-primary-200 p-1.5 faq-q bg-surface" data-index="${index}" value="${faq.question}">
+                            <textarea placeholder="Respuesta" class="w-full text-sm rounded border-primary-200 p-1.5 faq-a bg-surface" rows="2" data-index="${index}">${faq.answer}</textarea>
+                        </div>
+                        <button type="button" class="text-red-400 hover:text-red-600 p-1 remove-faq transition-colors" data-index="${index}" title="Eliminar">
+                            &times;
+                        </button>
+                    `;
+                    faqList.appendChild(row);
 
-                try {
-                    compressedFile = await imageCompression(file, options);
-                    log(
-                        `Comprimido: ${(compressedFile.size / 1024 / 1024).toFixed(2)} MB`,
-                    );
+                    // Preview
+                    if (faq.question || faq.answer) {
+                        const previewItem = document.createElement("div");
+                        previewItem.className = "mb-2";
+                        previewItem.innerHTML = `<strong class="block text-primary-700">Q: ${faq.question}</strong><span class="text-primary-600/80">${faq.answer}</span>`;
+                        previewFaqs.appendChild(previewItem);
+                    }
+                });
 
-                    const url = URL.createObjectURL(compressedFile);
-                    previewImage.src = url;
-                } catch (error) {
-                    console.error(error);
-                    log("Error al comprimir imagen");
-                }
-            });
+                attachFaqListeners();
+            }
 
-            // Form Submit
-            form?.addEventListener("submit", async (e) => {
-                e.preventDefault();
-                if (!compressedFile) {
-                    alert("Por favor selecciona una imagen primero");
+            function attachFaqListeners() {
+                document.querySelectorAll(".faq-q").forEach((input) => {
+                    input.addEventListener("input", (e) => {
+                        const target = e.target;
+                        const idx = parseInt(target.dataset.index || "0");
+                        faqs[idx].question = target.value;
+                        renderFaqsPreviewOnly();
+                    });
+                });
+                document.querySelectorAll(".faq-a").forEach((input) => {
+                    input.addEventListener("input", (e) => {
+                        const target = e.target;
+                        const idx = parseInt(target.dataset.index || "0");
+                        faqs[idx].answer = target.value;
+                        renderFaqsPreviewOnly();
+                    });
+                });
+                document.querySelectorAll(".remove-faq").forEach((btn) => {
+                    btn.addEventListener("click", (e) => {
+                        const target = e.target;
+                        const btnEl = target.closest("button");
+                        if (!btnEl) return;
+                        const idx = parseInt(btnEl.dataset.index || "0");
+                        faqs.splice(idx, 1);
+                        renderFaqs();
+                    });
+                });
+            }
+
+            function renderFaqsPreviewOnly() {
+                if (!previewFaqs) return;
+                previewFaqs.innerHTML = "";
+                faqs.forEach((faq) => {
+                    if (faq.question || faq.answer) {
+                        const previewItem = document.createElement("div");
+                        previewItem.className = "mb-2";
+                        previewItem.innerHTML = `<strong class="block text-primary-700">Q: ${faq.question}</strong><span class="text-primary-600/80">${faq.answer}</span>`;
+                        previewFaqs.appendChild(previewItem);
+                    }
+                });
+            }
+
+            if (addFaqBtn) {
+                addFaqBtn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    console.log("Click detected on Add FAQ");
+                    faqs.push({ question: "", answer: "" });
+                    renderFaqs();
+                });
+            } else {
+                console.error("Add FAQ Button not found");
+            }
+
+            // Image Preview & Upload Logic
+            const fileInput = document.getElementById("imageUpload");
+            const previewImage = document.getElementById("previewImage");
+            let compressedFile = null;
+
+            // Set default preview image from mock data
+            if (previewImage && !previewImage.getAttribute("src")) {
+                previewImage.src =
+                    "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&q=80&w=800";
+            }
+
+            if (fileInput) {
+                fileInput.addEventListener("change", async () => {
+                    const file = fileInput.files?.[0];
+                    if (!file) return;
+                    try {
+                        compressedFile = await imageCompression(file, {
+                            maxSizeMB: 0.5,
+                            maxWidthOrHeight: 1200,
+                        });
+                        if (previewImage)
+                            previewImage.src =
+                                URL.createObjectURL(compressedFile);
+                    } catch (e) {
+                        console.error(e);
+                        compressedFile = file;
+                        if (previewImage)
+                            previewImage.src = URL.createObjectURL(file);
+                    }
+                });
+            }
+
+            // Sync Text Inputs
+            const nombreInput = document.getElementById("nombreInput");
+            if (nombreInput) {
+                nombreInput.addEventListener("input", (e) => {
+                    const val = e.target.value;
+                    const el = document.getElementById("previewTitle");
+                    if (el) el.innerText = val || "Nombre del Producto";
+                });
+            }
+
+            const precioInput = document.getElementById("precioInput");
+            if (precioInput) {
+                precioInput.addEventListener("input", (e) => {
+                    const val = e.target.value;
+                    const el = document.getElementById("previewPrice");
+                    if (el)
+                        el.innerText = val
+                            ? `$${parseFloat(val).toFixed(2)}`
+                            : "$0.00";
+                });
+            }
+
+            const descInput = document.getElementById("descInput");
+            if (descInput) {
+                descInput.addEventListener("input", (e) => {
+                    const val = e.target.value;
+                    const el = document.getElementById("previewDesc");
+                    if (el) el.innerText = val || "Descripción...";
+                });
+            }
+
+            // Submit Product
+            const productForm = document.getElementById("productForm");
+            if (productForm) {
+                productForm.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const btn = document.getElementById("submitBtn");
+                    if (!compressedFile) {
+                        alert("Falta imagen");
+                        return;
+                    }
+
+                    try {
+                        btn.disabled = true;
+                        btn.innerText = "Subiendo...";
+
+                        const name = nombreInput.value;
+                        const fileName = `${Date.now()}-${slugify(name)}.${compressedFile.name.split(".").pop()}`;
+
+                        const { error: uploadError } = await supabase.storage
+                            .from("productos")
+                            .upload(fileName, compressedFile);
+                        if (uploadError) throw uploadError;
+
+                        const imageUrl = `${import.meta.env.PUBLIC_SUPABASE_URL}/storage/v1/object/public/productos/${fileName}`;
+
+                        const { error: dbError } = await supabase
+                            .from("productos")
+                            .insert({
+                                nombre: name,
+                                precio: parseFloat(precioInput.value),
+                                descripcion: descInput.value,
+                                imagen_url: imageUrl,
+                                faqs: faqs.filter(
+                                    (f) => f.question && f.answer,
+                                ),
+                            });
+
+                        if (dbError) throw dbError;
+
+                        alert("Producto guardado!");
+                        location.reload();
+                    } catch (err) {
+                        alert("Error: " + err.message);
+                    } finally {
+                        btn.disabled = false;
+                        btn.innerText = "Guardar Producto";
+                    }
+                });
+            }
+
+            // --- CONTACTS LOGIC (MOCKED) ---
+            async function loadContacts() {
+                const tbody = document.getElementById("contactsTableBody");
+                if (!tbody) {
+                    console.error("Contacts table body not found");
                     return;
                 }
 
-                submitBtn.disabled = true;
-                submitBtn.innerText = "Subiendo...";
+                tbody.innerHTML =
+                    '<tr><td colspan="5" class="p-8 text-center animate-pulse">Cargando...</td></tr>';
 
-                try {
-                    // 1. Upload Image
-                    const fileName = `${Date.now()}-${slugify(nameInput.value)}.${compressedFile.name.split(".").pop()}`;
-                    log(`Subiendo imagen: ${fileName}`);
+                const mockContacts = [
+                    {
+                        created_at: new Date().toISOString(),
+                        nombre: "Ana García",
+                        contacto: "5512345678",
+                        mensaje:
+                            "Hola, quisiera saber si tienen envíos al interior de la república.",
+                    },
+                    {
+                        created_at: new Date(
+                            Date.now() - 86400000,
+                        ).toISOString(),
+                        nombre: "Carlos Ruiz",
+                        contacto: "carlos@email.com",
+                        mensaje:
+                            "¿El té de lavanda ayuda con el insomnio severo?",
+                    },
+                    {
+                        created_at: new Date(
+                            Date.now() - 172800000,
+                        ).toISOString(),
+                        nombre: "María López",
+                        contacto: "5598765432",
+                        mensaje:
+                            "Busco un remedio para la ansiedad, ¿qué me recomiendan?",
+                    },
+                ];
 
-                    const { data: storageData, error: storageError } =
-                        await supabase.storage
-                            .from("productos") // Ensure bucket exists
-                            .upload(fileName, compressedFile);
+                // Immediate Render for responsiveness
+                // setTimeout(() => { // Removed delay for instant feel
+                const data = mockContacts;
+                tbody.innerHTML = "";
+                data.forEach((msg) => {
+                    const date = new Date(msg.created_at).toLocaleDateString();
+                    const row = document.createElement("tr");
+                    row.className =
+                        "hover:bg-white transition-colors border-b border-primary-50 last:border-0";
+                    row.innerHTML = `
+                            <td class="p-4 text-gray-500">${date}</td>
+                            <td class="p-4 font-bold text-primary-900">${msg.nombre}</td>
+                            <td class="p-4 text-primary-600 font-mono text-xs">${msg.contacto}</td>
+                            <td class="p-4 text-gray-600 max-w-xs truncate" title="${msg.mensaje}">${msg.mensaje}</td>
+                            <td class="p-4">
+                                <a href="https://wa.me/?text=${encodeURIComponent(`Hola ${msg.nombre}, vimos que solicitaste información mediante la pagina web: "${msg.mensaje}". ¡En qué te podemos ayudar!`)}" 
+                                target="_blank"
+                                class="inline-flex items-center gap-1 text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] px-3 py-2 rounded-lg transition-all shadow-sm hover:shadow-md transform hover:-translate-y-0.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+                                Responder
+                                </a>
+                            </td>
+                        `;
+                    tbody.appendChild(row);
+                });
+                // }, 500);
+            }
 
-                    if (storageError) throw storageError;
+            const refreshBtn = document.getElementById("refreshContacts");
+            if (refreshBtn) refreshBtn.addEventListener("click", loadContacts);
 
-                    const imageUrl = `${import.meta.env.PUBLIC_SUPABASE_URL}/storage/v1/object/public/productos/${fileName}`;
-                    log(`Imagen subida: ${imageUrl}`);
+            // Scroll Reveal Observer for Admin
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.1,
+            };
 
-                    // 2. Insert Record
-                    const { error: dbError } = await supabase
-                        .from("productos")
-                        .insert({
-                            nombre: nameInput.value,
-                            precio: parseFloat(priceInput.value),
-                            descripcion: descInput.value,
-                            imagen_url: imageUrl,
-                            faqs: [], // Pending implementation for FAQS in form
-                        });
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("reveal-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
 
-                    if (dbError) throw dbError;
-
-                    alert("Producto guardado exitosamente!");
-                    form.reset();
-                    previewImage.src =
-                        "https://via.placeholder.com/400x300?text=Preview";
-                    compressedFile = null;
-                } catch (err: any) {
-                    console.error(err);
-                    log(`Error: ${err.message}`);
-                    alert(`Error: ${err.message}`);
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = "Guardar Producto";
-                }
+            document.addEventListener("DOMContentLoaded", () => {
+                const revealElements =
+                    document.querySelectorAll(".reveal-on-scroll");
+                revealElements.forEach((el) => observer.observe(el));
             });
         </script>
     </body>

@@ -11,7 +11,7 @@ const { product } = Astro.props;
 ---
 
 <div
-    class="group relative bg-white rounded-2xl shadow-sm border border-primary-100 overflow-hidden transition-all duration-500 hover:shadow-xl hover:shadow-primary-900/5 hover:-translate-y-1"
+    class="group relative bg-white rounded-2xl shadow-sm border border-primary-100 overflow-hidden reveal-on-scroll product-card-hover"
 >
     <!-- Image Link -->
     <a
@@ -55,7 +55,30 @@ const { product } = Astro.props;
             <span class="text-2xl font-bold text-primary-700 tracking-tight">
                 {formatCurrency(product.precio)}
             </span>
-            <div class="z-10 relative">
+            <div class="z-10 relative flex gap-2">
+                <button
+                    data-product={JSON.stringify(product)}
+                    class="add-to-cart-btn p-2 bg-primary-100 text-primary-700 rounded-lg hover:bg-primary-200 transition-colors"
+                    title="Agregar al carrito"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        ><circle cx="9" cy="21" r="1"></circle><circle
+                            cx="20"
+                            cy="21"
+                            r="1"></circle><path
+                            d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+                        ></path></svg
+                    >
+                </button>
                 <WhatsAppButton
                     productName={product.nombre}
                     className="text-sm px-4 py-2 hover:shadow-lg hover:shadow-emerald-500/20"
@@ -64,3 +87,25 @@ const { product } = Astro.props;
         </div>
     </div>
 </div>
+
+<script>
+    import { addItem } from "../store/cartStore";
+
+    const btns = document.querySelectorAll(".add-to-cart-btn");
+    btns.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const product = JSON.parse(
+                (btn as HTMLElement).dataset.product || "{}",
+            );
+            addItem(product);
+
+            // Visual feedback
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-600"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+            }, 1000);
+        });
+    });
+</script>

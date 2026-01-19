@@ -9,10 +9,13 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@nanostores/persistent": "^1.2.0",
+    "@nanostores/react": "^1.0.0",
     "@supabase/supabase-js": "^2.90.1",
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^5.16.11",
     "browser-image-compression": "^2.0.2",
+    "nanostores": "^1.1.0",
     "qrcode": "^1.5.4",
     "tailwindcss": "^4.1.18"
   },
