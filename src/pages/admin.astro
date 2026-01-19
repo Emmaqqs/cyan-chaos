@@ -1,0 +1,364 @@
+---
+import { formatCurrency } from "../lib/utils";
+import "../styles/global.css";
+
+// Client-side only script needs to be handled carefully in Astro
+// We will use script tag for interactions
+---
+
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <title>Panel de Administración | Herbolaria</title>
+    </head>
+    <body class="bg-gray-100 min-h-screen">
+        <nav class="bg-emerald-800 text-white shadow-md">
+            <div
+                class="container mx-auto px-4 py-4 flex justify-between items-center"
+            >
+                <a href="/" class="flex items-center gap-2 font-bold text-xl">
+                    <span>⚡</span> Ver Catálogo
+                </a>
+                <span class="text-sm opacity-80">Modo Admin</span>
+            </div>
+        </nav>
+
+        <main class="container mx-auto px-4 py-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-8">
+                Administrar Productos
+            </h1>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Form Section -->
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h2
+                        class="text-xl font-semibold mb-6 flex items-center gap-2"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><path d="M5 12h14"></path><path d="M12 5v14"
+                            ></path></svg
+                        >
+                        Nuevo Producto
+                    </h2>
+
+                    <form id="productForm" class="space-y-4">
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 mb-1"
+                                >Nombre del Producto</label
+                            >
+                            <input
+                                type="text"
+                                name="nombre"
+                                id="nombreInput"
+                                required
+                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 p-2 border"
+                                placeholder="Ej: Té de Lavanda"
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 mb-1"
+                                >Precio (MXN)</label
+                            >
+                            <input
+                                type="number"
+                                name="precio"
+                                id="precioInput"
+                                required
+                                min="0"
+                                step="0.5"
+                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 p-2 border"
+                                placeholder="0.00"
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 mb-1"
+                                >Descripción</label
+                            >
+                            <textarea
+                                name="descripcion"
+                                id="descInput"
+                                required
+                                rows="3"
+                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 p-2 border"
+                                placeholder="Detalles del producto..."
+                            ></textarea>
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 mb-1"
+                                >Imagen del Producto</label
+                            >
+                            <div
+                                class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-emerald-500 transition-colors cursor-pointer"
+                                id="dropzone"
+                            >
+                                <div class="space-y-1 text-center">
+                                    <svg
+                                        class="mx-auto h-12 w-12 text-gray-400"
+                                        stroke="currentColor"
+                                        fill="none"
+                                        viewBox="0 0 48 48"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"></path>
+                                    </svg>
+                                    <div class="flex text-sm text-gray-600">
+                                        <label
+                                            for="imageUpload"
+                                            class="relative cursor-pointer bg-white rounded-md font-medium text-emerald-600 hover:text-emerald-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-emerald-500"
+                                        >
+                                            <span>Sube una imagen</span>
+                                            <input
+                                                id="imageUpload"
+                                                name="imagen"
+                                                type="file"
+                                                accept="image/*"
+                                                class="sr-only"
+                                                required
+                                            />
+                                        </label>
+                                        <p class="pl-1">o arrastra y suelta</p>
+                                    </div>
+                                    <p class="text-xs text-gray-500">
+                                        PNG, JPG hasta 5MB
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            id="submitBtn"
+                        >
+                            Guardar Producto
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="space-y-6">
+                    <h2 class="text-xl font-semibold text-gray-800">
+                        Vista Previa
+                    </h2>
+                    <div
+                        class="bg-white rounded-xl shadow-lg overflow-hidden max-w-sm mx-auto transform transition-all hover:scale-105 duration-300"
+                    >
+                        <div class="relative h-64 bg-gray-200">
+                            <img
+                                id="previewImage"
+                                src="https://via.placeholder.com/400x300?text=Preview"
+                                alt="Vista previa"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div class="p-6">
+                            <h3
+                                id="previewTitle"
+                                class="text-xl font-bold text-gray-800 mb-2 truncate"
+                            >
+                                Nombre del Producto
+                            </h3>
+                            <p
+                                id="previewDesc"
+                                class="text-gray-600 text-sm mb-4 line-clamp-2 h-10"
+                            >
+                                Descripción del producto...
+                            </p>
+                            <div
+                                class="flex items-center justify-between mt-auto"
+                            >
+                                <span
+                                    id="previewPrice"
+                                    class="text-2xl font-bold text-emerald-700"
+                                    >$0.00</span
+                                >
+                                <span
+                                    class="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg opacity-80 cursor-default"
+                                >
+                                    WhatsApp
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        id="debugLog"
+                        class="hidden bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-xs overflow-x-auto"
+                    >
+                        <p>> Ready...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <script>
+            import imageCompression from "browser-image-compression";
+            import { supabase } from "../lib/supabase";
+            import { slugify } from "../lib/utils";
+
+            const fileInput = document.getElementById(
+                "imageUpload",
+            ) as HTMLInputElement;
+            const previewImage = document.getElementById(
+                "previewImage",
+            ) as HTMLImageElement;
+            const nameInput = document.getElementById(
+                "nombreInput",
+            ) as HTMLInputElement;
+            const priceInput = document.getElementById(
+                "precioInput",
+            ) as HTMLInputElement;
+            const descInput = document.getElementById(
+                "descInput",
+            ) as HTMLTextAreaElement;
+
+            const previewTitle = document.getElementById("previewTitle");
+            const previewDesc = document.getElementById("previewDesc");
+            const previewPrice = document.getElementById("previewPrice");
+            const debugLog = document.getElementById("debugLog");
+            const form = document.getElementById(
+                "productForm",
+            ) as HTMLFormElement;
+            const submitBtn = document.getElementById(
+                "submitBtn",
+            ) as HTMLButtonElement;
+
+            let compressedFile: File | null = null;
+
+            function log(msg: string) {
+                if (debugLog) {
+                    debugLog.classList.remove("hidden");
+                    const p = document.createElement("p");
+                    p.innerText = `> ${msg}`;
+                    debugLog.appendChild(p);
+                }
+                console.log(msg);
+            }
+
+            // Live Preview Updaters
+            nameInput?.addEventListener("input", (e) => {
+                if (previewTitle)
+                    previewTitle.innerText =
+                        (e.target as HTMLInputElement).value ||
+                        "Nombre del Producto";
+            });
+
+            descInput?.addEventListener("input", (e) => {
+                if (previewDesc)
+                    previewDesc.innerText =
+                        (e.target as HTMLInputElement).value ||
+                        "Descripción del producto...";
+            });
+
+            priceInput?.addEventListener("input", (e) => {
+                const val = (e.target as HTMLInputElement).value;
+                if (previewPrice)
+                    previewPrice.innerText = val
+                        ? `$${parseFloat(val).toFixed(2)}`
+                        : "$0.00";
+            });
+
+            // Image Compression & Preview
+            fileInput?.addEventListener("change", async (event) => {
+                const file = fileInput.files?.[0];
+                if (!file) return;
+
+                log(`Original: ${(file.size / 1024 / 1024).toFixed(2)} MB`);
+
+                const options = {
+                    maxSizeMB: 0.5, // Max 500KB
+                    maxWidthOrHeight: 1200,
+                    useWebWorker: true,
+                };
+
+                try {
+                    compressedFile = await imageCompression(file, options);
+                    log(
+                        `Comprimido: ${(compressedFile.size / 1024 / 1024).toFixed(2)} MB`,
+                    );
+
+                    const url = URL.createObjectURL(compressedFile);
+                    previewImage.src = url;
+                } catch (error) {
+                    console.error(error);
+                    log("Error al comprimir imagen");
+                }
+            });
+
+            // Form Submit
+            form?.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                if (!compressedFile) {
+                    alert("Por favor selecciona una imagen primero");
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Subiendo...";
+
+                try {
+                    // 1. Upload Image
+                    const fileName = `${Date.now()}-${slugify(nameInput.value)}.${compressedFile.name.split(".").pop()}`;
+                    log(`Subiendo imagen: ${fileName}`);
+
+                    const { data: storageData, error: storageError } =
+                        await supabase.storage
+                            .from("productos") // Ensure bucket exists
+                            .upload(fileName, compressedFile);
+
+                    if (storageError) throw storageError;
+
+                    const imageUrl = `${import.meta.env.PUBLIC_SUPABASE_URL}/storage/v1/object/public/productos/${fileName}`;
+                    log(`Imagen subida: ${imageUrl}`);
+
+                    // 2. Insert Record
+                    const { error: dbError } = await supabase
+                        .from("productos")
+                        .insert({
+                            nombre: nameInput.value,
+                            precio: parseFloat(priceInput.value),
+                            descripcion: descInput.value,
+                            imagen_url: imageUrl,
+                            faqs: [], // Pending implementation for FAQS in form
+                        });
+
+                    if (dbError) throw dbError;
+
+                    alert("Producto guardado exitosamente!");
+                    form.reset();
+                    previewImage.src =
+                        "https://via.placeholder.com/400x300?text=Preview";
+                    compressedFile = null;
+                } catch (err: any) {
+                    console.error(err);
+                    log(`Error: ${err.message}`);
+                    alert(`Error: ${err.message}`);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Guardar Producto";
+                }
+            });
+        </script>
+    </body>
+</html>
