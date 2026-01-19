@@ -167,4 +167,25 @@ const { title = "Herbolaria Mística" } = Astro.props;
             badge.style.opacity = count > 0 ? "1" : "0";
         }
     });
+
+    // Scroll Reveal Observer
+    const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1,
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("reveal-visible");
+                observer.unobserve(entry.target); // Only animate once
+            }
+        });
+    }, observerOptions);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const revealElements = document.querySelectorAll(".reveal-on-scroll");
+        revealElements.forEach((el) => observer.observe(el));
+    });
 </script>
