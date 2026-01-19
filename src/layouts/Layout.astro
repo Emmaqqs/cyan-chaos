@@ -31,7 +31,8 @@ const { title = "Herbolaria Mística" } = Astro.props;
             <div
                 class="container mx-auto px-4 py-4 flex justify-between items-center"
             >
-                <a href="/" class="flex items-center gap-3 group">
+                <!-- Logo - Hidden on mobile, visible on desktop -->
+                <a href="/" class="hidden md:flex items-center gap-3 group">
                     <span
                         class="text-2xl filter drop-shadow-sm group-hover:scale-110 transition-transform"
                         >🌿</span
@@ -43,6 +44,47 @@ const { title = "Herbolaria Mística" } = Astro.props;
                     </h1>
                 </a>
 
+                <!-- Hamburger Menu - Visible on mobile -->
+                <button
+                    id="hamburgerMenu"
+                    class="md:hidden p-2 text-primary-700 hover:bg-primary-50 rounded-full transition-colors"
+                    aria-label="Abrir menú"
+                >
+                    <svg
+                        id="hamburgerIcon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="28"
+                        height="28"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <svg
+                        id="closeIcon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="28"
+                        height="28"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="hidden"
+                    >
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+
+                <!-- Desktop Navigation -->
                 <nav class="hidden md:flex items-center gap-8">
                     <a
                         href="/"
@@ -64,7 +106,7 @@ const { title = "Herbolaria Mística" } = Astro.props;
                 <div class="flex items-center gap-4">
                     <a
                         href="/admin"
-                        class="text-primary-600 hover:text-primary-800 font-medium transition-colors text-sm uppercase tracking-wider hover:underline underline-offset-4"
+                        class="hidden md:inline text-primary-600 hover:text-primary-800 font-medium transition-colors text-sm uppercase tracking-wider hover:underline underline-offset-4"
                         >Admin</a
                     >
                     <!-- Cart Trigger Placeholder -->
@@ -97,6 +139,37 @@ const { title = "Herbolaria Mística" } = Astro.props;
                     </button>
                 </div>
             </div>
+
+            <!-- Mobile Menu -->
+            <nav
+                id="mobileMenu"
+                class="hidden md:hidden bg-white border-t border-primary-100 animate-in fade-in duration-200 overflow-hidden"
+            >
+                <div
+                    class="container mx-auto px-4 py-4 space-y-2 flex flex-col"
+                >
+                    <a
+                        href="/"
+                        class="text-primary-600 hover:text-primary-800 hover:bg-primary-50 font-medium transition-colors text-sm uppercase tracking-wider p-3 rounded-lg"
+                        >Inicio</a
+                    >
+                    <a
+                        href="#productos"
+                        class="text-primary-600 hover:text-primary-800 hover:bg-primary-50 font-medium transition-colors text-sm uppercase tracking-wider p-3 rounded-lg"
+                        >Productos</a
+                    >
+                    <a
+                        href="#contacto"
+                        class="text-primary-600 hover:text-primary-800 hover:bg-primary-50 font-medium transition-colors text-sm uppercase tracking-wider p-3 rounded-lg"
+                        >Contacto</a
+                    >
+                    <a
+                        href="/admin"
+                        class="text-primary-600 hover:text-primary-800 hover:bg-primary-50 font-medium transition-colors text-sm uppercase tracking-wider p-3 rounded-lg"
+                        >Admin</a
+                    >
+                </div>
+            </nav>
         </header>
 
         <main class="flex-1">
@@ -166,6 +239,36 @@ const { title = "Herbolaria Mística" } = Astro.props;
             badge.innerText = count.toString();
             badge.style.opacity = count > 0 ? "1" : "0";
         }
+    });
+
+    // Hamburger Menu Toggle
+    const hamburgerMenu = document.getElementById("hamburgerMenu");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const hamburgerIcon = document.getElementById("hamburgerIcon");
+    const closeIcon = document.getElementById("closeIcon");
+
+    hamburgerMenu?.addEventListener("click", () => {
+        const isVisible = mobileMenu?.classList.contains("hidden");
+
+        if (isVisible) {
+            mobileMenu?.classList.remove("hidden");
+            hamburgerIcon?.classList.add("hidden");
+            closeIcon?.classList.remove("hidden");
+        } else {
+            mobileMenu?.classList.add("hidden");
+            hamburgerIcon?.classList.remove("hidden");
+            closeIcon?.classList.add("hidden");
+        }
+    });
+
+    // Close mobile menu when clicking on a link
+    const mobileMenuLinks = mobileMenu?.querySelectorAll("a");
+    mobileMenuLinks?.forEach((link) => {
+        link.addEventListener("click", () => {
+            mobileMenu?.classList.add("hidden");
+            hamburgerIcon?.classList.remove("hidden");
+            closeIcon?.classList.add("hidden");
+        });
     });
 
     // Scroll Reveal Observer
