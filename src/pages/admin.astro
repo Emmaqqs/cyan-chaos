@@ -45,32 +45,69 @@ import "../styles/global.css";
             <!-- PRODUCT SECTION -->
             <section
                 id="productsSection"
-                class="grid lg:grid-cols-2 gap-8 reveal-on-scroll"
+                class="grid lg:grid-cols-3 gap-8 reveal-on-scroll"
             >
-                <!-- Form Section -->
-                <div
-                    class="bg-white p-6 rounded-xl shadow-md border border-primary-100 h-fit"
-                >
-                    <h2
-                        class="text-xl font-semibold mb-6 flex items-center gap-2 text-primary-800"
+                <!-- SIDEBAR: List Products -->
+                <div class="lg:col-span-1 space-y-4">
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-md border border-primary-100"
                     >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="20"
-                            height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            ><path d="M5 12h14"></path><path d="M12 5v14"
-                            ></path></svg
+                        <h2
+                            class="text-lg font-bold text-primary-900 mb-4 flex items-center justify-between"
                         >
-                        Nuevo Producto
-                    </h2>
+                            Mis Productos
+                            <span
+                                class="text-xs bg-primary-100 text-primary-700 px-2 py-1 rounded-full"
+                                id="productCount">0</span
+                            >
+                        </h2>
+                        <div
+                            class="space-y-3 max-h-[600px] overflow-y-auto pr-2"
+                            id="productList"
+                        >
+                            <!-- Populated by JS -->
+                            <div
+                                class="text-center py-8 text-primary-400 text-sm"
+                            >
+                                Cargando productos...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAIN: Form Section -->
+                <div
+                    class="lg:col-span-2 bg-white p-6 rounded-xl shadow-md border border-primary-100 h-fit"
+                >
+                    <div class="flex justify-between items-center mb-6">
+                        <h2
+                            class="text-xl font-semibold flex items-center gap-2 text-primary-800"
+                            id="formTitle"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                ><path d="M5 12h14"></path><path d="M12 5v14"
+                                ></path></svg
+                            >
+                            Nuevo Producto
+                        </h2>
+                        <button
+                            id="cancelEditBtn"
+                            class="hidden text-sm text-red-500 hover:text-red-700 font-medium"
+                            >Cancelar Edición</button
+                        >
+                    </div>
 
                     <form id="productForm" class="space-y-4">
+                        <input type="hidden" id="editId" value="" />
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label
@@ -122,31 +159,35 @@ import "../styles/global.css";
                                 >Imagen</label
                             >
                             <div
-                                class="flex justify-center px-6 pt-5 pb-6 border-2 border-primary-200 border-dashed rounded-lg hover:border-primary-500 transition-colors cursor-pointer bg-surface relative group"
-                                id="dropzone"
+                                class="grid grid-cols-[1fr_auto] gap-4 items-center"
                             >
-                                <input
-                                    id="imageUpload"
-                                    type="file"
-                                    accept="image/*"
-                                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                                    required
-                                />
-                                <div class="text-center">
-                                    <svg
-                                        class="mx-auto h-12 w-12 text-primary-300 group-hover:text-primary-500 transition-colors"
-                                        stroke="currentColor"
-                                        fill="none"
-                                        viewBox="0 0 48 48"
-                                        ><path
-                                            d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"></path></svg
-                                    >
-                                    <p class="text-sm text-primary-600">
-                                        Sube una imagen
-                                    </p>
+                                <div
+                                    class="flex justify-center px-6 pt-5 pb-6 border-2 border-primary-200 border-dashed rounded-lg hover:border-primary-500 transition-colors cursor-pointer bg-surface relative group h-32"
+                                    id="dropzone"
+                                >
+                                    <input
+                                        id="imageUpload"
+                                        type="file"
+                                        accept="image/*"
+                                        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                                    />
+                                    <div class="text-center self-center">
+                                        <span class="text-2xl mb-1 block"
+                                            >📷</span
+                                        >
+                                        <p class="text-xs text-primary-600">
+                                            Cambiar imagen
+                                        </p>
+                                    </div>
+                                </div>
+                                <div
+                                    class="relative w-32 h-32 bg-primary-100 rounded-lg overflow-hidden border border-primary-200"
+                                >
+                                    <img
+                                        id="previewImage"
+                                        src="https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&q=80&w=800"
+                                        class="w-full h-full object-cover"
+                                    />
                                 </div>
                             </div>
                         </div>
@@ -170,69 +211,11 @@ import "../styles/global.css";
                         <button
                             type="submit"
                             id="submitBtn"
-                            class="w-full py-3 px-4 bg-primary-600 text-white rounded-lg shadow-sm hover:bg-primary-700 font-medium transition-colors disabled:opacity-50"
+                            class="w-full py-3 px-4 bg-primary-600 text-white rounded-lg shadow-sm hover:bg-primary-700 font-medium transition-colors disabled:opacity-50 flex justify-center items-center gap-2"
                         >
-                            Guardar Producto
+                            <span>Guardar Producto</span>
                         </button>
                     </form>
-                </div>
-
-                <!-- Preview Section -->
-                <div>
-                    <h2
-                        class="text-xl font-semibold mb-6 flex items-center gap-2 text-primary-800"
-                    >
-                        Vista Previa
-                    </h2>
-                    <div
-                        class="bg-white rounded-2xl shadow-sm border border-primary-100 overflow-hidden max-w-sm mx-auto"
-                    >
-                        <div class="relative h-64 bg-primary-100">
-                            <img
-                                id="previewImage"
-                                src="https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&q=80&w=800"
-                                class="w-full h-full object-cover"
-                            />
-                        </div>
-                        <div class="p-6">
-                            <h3
-                                id="previewTitle"
-                                class="text-xl font-bold text-primary-900 mb-2 font-display"
-                            >
-                                Nombre del Producto
-                            </h3>
-                            <p
-                                id="previewDesc"
-                                class="text-primary-600/80 text-sm mb-6 leading-relaxed line-clamp-2"
-                            >
-                                Descripción...
-                            </p>
-                            <div
-                                class="flex items-center justify-between mt-auto pt-4 border-t border-primary-50"
-                            >
-                                <span
-                                    id="previewPrice"
-                                    class="text-2xl font-bold text-primary-700 tracking-tight"
-                                    >$0.00</span
-                                >
-                            </div>
-                        </div>
-                        <!-- FAQ Preview -->
-                        <div
-                            class="p-4 bg-primary-50/50 border-t border-primary-100"
-                        >
-                            <p
-                                class="text-xs font-bold text-primary-400 uppercase tracking-widest mb-2"
-                            >
-                                FAQs
-                            </p>
-                            <div
-                                id="previewFaqs"
-                                class="space-y-2 text-xs text-primary-600"
-                            >
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </section>
 
@@ -290,8 +273,111 @@ import "../styles/global.css";
             import { supabase } from "../lib/supabase";
             import imageCompression from "browser-image-compression";
             import { slugify } from "../lib/utils";
+            import { products as mockProducts } from "../data/mockProducts"; // Import Mock Data
 
             console.log("Admin script loaded");
+
+            let currentProducts = [...mockProducts]; // Local copy to simulate edits
+            let isEditing = false;
+            let currentEditId = null;
+
+            // --- RENDER SIDEBAR LIST ---
+            function renderProductList() {
+                const listEl = document.getElementById("productList");
+                const countEl = document.getElementById("productCount");
+
+                if (!listEl) return;
+
+                listEl.innerHTML = "";
+                countEl.innerText = currentProducts.length;
+
+                currentProducts.forEach((p) => {
+                    const item = document.createElement("div");
+                    item.className =
+                        "p-3 rounded-lg border border-primary-100 hover:border-accent-400 hover:bg-primary-50 cursor-pointer transition-all flex gap-3 items-center group";
+                    item.onclick = () => loadProductForEdit(p);
+
+                    item.innerHTML = `
+                         <img src="${p.imagen_url}" class="w-10 h-10 rounded object-cover bg-gray-100">
+                         <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-primary-900 truncate">${p.nombre}</h4>
+                            <p class="text-xs text-primary-500 font-mono">$${p.precio}</p>
+                         </div>
+                         <div class="opacity-0 group-hover:opacity-100 text-xs text-accent-600 font-bold">EDITAR</div>
+                    `;
+                    listEl.appendChild(item);
+                });
+            }
+
+            // --- EDIT MODE LOGIC ---
+            window.loadProductForEdit = function (product) {
+                isEditing = true;
+                currentEditId = product.id;
+
+                // Update UI Header
+                document.getElementById("formTitle").innerHTML =
+                    `✏️ Editando: ${product.nombre}`;
+                document.getElementById("submitBtn").innerHTML =
+                    `<span>Actualizar Producto</span>`;
+                document
+                    .getElementById("cancelEditBtn")
+                    .classList.remove("hidden");
+                document.getElementById("editId").value = product.id;
+
+                // Populate Fields
+                document.getElementById("nombreInput").value = product.nombre;
+                document.getElementById("precioInput").value = product.precio;
+                document.getElementById("descInput").value =
+                    product.descripcion;
+                document.getElementById("previewImage").src =
+                    product.imagen_url || ""; // Update preview
+
+                // Load FAQs
+                faqs = product.faqs
+                    ? JSON.parse(JSON.stringify(product.faqs))
+                    : []; // Deep copy
+                renderFaqs();
+
+                // Scroll to form
+                document
+                    .getElementById("productForm")
+                    .scrollIntoView({ behavior: "smooth" });
+            };
+
+            function resetForm() {
+                isEditing = false;
+                currentEditId = null;
+                document.getElementById("productForm").reset();
+                document.getElementById("formTitle").innerHTML = `
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                            Nuevo Producto`;
+                document.getElementById("submitBtn").innerHTML =
+                    `<span>Guardar Producto</span>`;
+                document
+                    .getElementById("cancelEditBtn")
+                    .classList.add("hidden");
+                document.getElementById("editId").value = "";
+
+                // Reset Image Preview
+                const previewImg = document.getElementById("previewImage");
+                previewImg.src =
+                    "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&q=80&w=800";
+
+                // Reset FAQs
+                faqs = [];
+                renderFaqs();
+                compressedFile = null;
+            }
+
+            document
+                .getElementById("cancelEditBtn")
+                ?.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    resetForm();
+                });
+
+            // Call on load
+            renderProductList();
 
             // --- TABS LOGIC ---
             function switchTab(tab) {
@@ -358,14 +444,12 @@ import "../styles/global.css";
             let faqs = [];
 
             const faqList = document.getElementById("faqList");
-            const previewFaqs = document.getElementById("previewFaqs");
             const addFaqBtn = document.getElementById("addFaqBtn");
 
             function renderFaqs() {
-                if (!faqList || !previewFaqs) return;
+                if (!faqList) return;
 
                 faqList.innerHTML = "";
-                previewFaqs.innerHTML = "";
 
                 faqs.forEach((faq, index) => {
                     // Editor
@@ -381,14 +465,6 @@ import "../styles/global.css";
                         </button>
                     `;
                     faqList.appendChild(row);
-
-                    // Preview
-                    if (faq.question || faq.answer) {
-                        const previewItem = document.createElement("div");
-                        previewItem.className = "mb-2";
-                        previewItem.innerHTML = `<strong class="block text-primary-700">Q: ${faq.question}</strong><span class="text-primary-600/80">${faq.answer}</span>`;
-                        previewFaqs.appendChild(previewItem);
-                    }
                 });
 
                 attachFaqListeners();
@@ -400,7 +476,6 @@ import "../styles/global.css";
                         const target = e.target;
                         const idx = parseInt(target.dataset.index || "0");
                         faqs[idx].question = target.value;
-                        renderFaqsPreviewOnly();
                     });
                 });
                 document.querySelectorAll(".faq-a").forEach((input) => {
@@ -408,7 +483,6 @@ import "../styles/global.css";
                         const target = e.target;
                         const idx = parseInt(target.dataset.index || "0");
                         faqs[idx].answer = target.value;
-                        renderFaqsPreviewOnly();
                     });
                 });
                 document.querySelectorAll(".remove-faq").forEach((btn) => {
@@ -420,19 +494,6 @@ import "../styles/global.css";
                         faqs.splice(idx, 1);
                         renderFaqs();
                     });
-                });
-            }
-
-            function renderFaqsPreviewOnly() {
-                if (!previewFaqs) return;
-                previewFaqs.innerHTML = "";
-                faqs.forEach((faq) => {
-                    if (faq.question || faq.answer) {
-                        const previewItem = document.createElement("div");
-                        previewItem.className = "mb-2";
-                        previewItem.innerHTML = `<strong class="block text-primary-700">Q: ${faq.question}</strong><span class="text-primary-600/80">${faq.answer}</span>`;
-                        previewFaqs.appendChild(previewItem);
-                    }
                 });
             }
 
@@ -479,83 +540,113 @@ import "../styles/global.css";
                 });
             }
 
-            // Sync Text Inputs
-            const nombreInput = document.getElementById("nombreInput");
-            if (nombreInput) {
-                nombreInput.addEventListener("input", (e) => {
-                    const val = e.target.value;
-                    const el = document.getElementById("previewTitle");
-                    if (el) el.innerText = val || "Nombre del Producto";
-                });
-            }
-
-            const precioInput = document.getElementById("precioInput");
-            if (precioInput) {
-                precioInput.addEventListener("input", (e) => {
-                    const val = e.target.value;
-                    const el = document.getElementById("previewPrice");
-                    if (el)
-                        el.innerText = val
-                            ? `$${parseFloat(val).toFixed(2)}`
-                            : "$0.00";
-                });
-            }
-
-            const descInput = document.getElementById("descInput");
-            if (descInput) {
-                descInput.addEventListener("input", (e) => {
-                    const val = e.target.value;
-                    const el = document.getElementById("previewDesc");
-                    if (el) el.innerText = val || "Descripción...";
-                });
-            }
-
             // Submit Product
             const productForm = document.getElementById("productForm");
             if (productForm) {
                 productForm.addEventListener("submit", async (e) => {
                     e.preventDefault();
                     const btn = document.getElementById("submitBtn");
-                    if (!compressedFile) {
-                        alert("Falta imagen");
+
+                    if (!isEditing && !compressedFile) {
+                        alert("Falta imagen (para nuevos productos)");
                         return;
                     }
 
                     try {
                         btn.disabled = true;
-                        btn.innerText = "Subiendo...";
+                        const originalText = btn.innerText;
+                        btn.innerText = isEditing
+                            ? "Actualizando..."
+                            : "Subiendo...";
 
-                        const name = nombreInput.value;
-                        const fileName = `${Date.now()}-${slugify(name)}.${compressedFile.name.split(".").pop()}`;
+                        const name =
+                            document.getElementById("nombreInput").value;
+                        const price = parseFloat(
+                            document.getElementById("precioInput").value,
+                        );
+                        const desc = document.getElementById("descInput").value;
 
-                        const { error: uploadError } = await supabase.storage
-                            .from("productos")
-                            .upload(fileName, compressedFile);
-                        if (uploadError) throw uploadError;
+                        let imageUrl = previewImage.src;
 
-                        const imageUrl = `${import.meta.env.PUBLIC_SUPABASE_URL}/storage/v1/object/public/productos/${fileName}`;
+                        // Upload New Image if Selected
+                        if (compressedFile) {
+                            const fileName = `${Date.now()}-${slugify(name)}.${compressedFile.name.split(".").pop()}`;
+                            const { error: uploadError } =
+                                await supabase.storage
+                                    .from("productos")
+                                    .upload(fileName, compressedFile);
+                            if (uploadError) throw uploadError;
 
-                        const { error: dbError } = await supabase
-                            .from("productos")
-                            .insert({
-                                nombre: name,
-                                precio: parseFloat(precioInput.value),
-                                descripcion: descInput.value,
-                                imagen_url: imageUrl,
-                                faqs: faqs.filter(
-                                    (f) => f.question && f.answer,
-                                ),
-                            });
+                            imageUrl = `${import.meta.env.PUBLIC_SUPABASE_URL}/storage/v1/object/public/productos/${fileName}`;
+                        }
 
-                        if (dbError) throw dbError;
+                        if (isEditing) {
+                            // --- UPDATE LOGIC (Simulated for Mock + Real for Supabase) ---
+                            const { error: dbError } = await supabase
+                                .from("productos")
+                                .update({
+                                    nombre: name,
+                                    precio: price,
+                                    descripcion: desc,
+                                    imagen_url: imageUrl,
+                                    faqs: faqs.filter(
+                                        (f) => f.question && f.answer,
+                                    ),
+                                })
+                                .eq("id", currentEditId);
 
-                        alert("Producto guardado!");
-                        location.reload();
+                            if (dbError) {
+                                console.warn(
+                                    "Update failed (expected if using mock data db):",
+                                    dbError,
+                                );
+                                // Update local mock state for demo
+                                const idx = currentProducts.findIndex(
+                                    (p) => p.id === currentEditId,
+                                );
+                                if (idx !== -1) {
+                                    currentProducts[idx] = {
+                                        ...currentProducts[idx],
+                                        nombre: name,
+                                        precio: price,
+                                        descripcion: desc,
+                                        imagen_url: imageUrl,
+                                        faqs,
+                                    };
+                                    renderProductList();
+                                }
+                                alert(
+                                    "Producto actualizado (Simulación Local)",
+                                );
+                            } else {
+                                alert("Producto actualizado en BD!");
+                            }
+                        } else {
+                            // --- INSERT LOGIC ---
+                            const { error: dbError } = await supabase
+                                .from("productos")
+                                .insert({
+                                    nombre: name,
+                                    precio: price,
+                                    descripcion: desc,
+                                    imagen_url: imageUrl,
+                                    faqs: faqs.filter(
+                                        (f) => f.question && f.answer,
+                                    ),
+                                });
+
+                            if (dbError) throw dbError;
+                            alert("Producto guardado!");
+                        }
+
+                        resetForm();
                     } catch (err) {
                         alert("Error: " + err.message);
                     } finally {
                         btn.disabled = false;
-                        btn.innerText = "Guardar Producto";
+                        btn.innerText = isEditing
+                            ? "Actualizar Producto"
+                            : "Guardar Producto";
                     }
                 });
             }

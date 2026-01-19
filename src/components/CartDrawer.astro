@@ -126,7 +126,12 @@ import { formatCurrency } from "../lib/utils";
 </div>
 
 <script>
-    import { cart, removeItem } from "../store/cartStore";
+    import {
+        cart,
+        removeItem,
+        increaseItem,
+        decreaseItem,
+    } from "../store/cartStore";
     import { formatCurrency } from "../lib/utils";
 
     const drawer = document.getElementById("cartDrawer");
@@ -140,16 +145,24 @@ import { formatCurrency } from "../lib/utils";
 
     // Toggle Logic
     function toggleCart(show: boolean) {
+        const waButton = document.querySelector(".whatsapp-float"); // Select global WhatsApp button
+
         if (show) {
             drawer?.classList.remove("translate-x-full");
             if (backdrop) {
                 backdrop.classList.remove("opacity-0", "pointer-events-none");
             }
+            // Hide Global WA Button
+            if (waButton)
+                waButton.classList.add("opacity-0", "pointer-events-none");
         } else {
             drawer?.classList.add("translate-x-full");
             if (backdrop) {
                 backdrop.classList.add("opacity-0", "pointer-events-none");
             }
+            // Show Global WA Button
+            if (waButton)
+                waButton.classList.remove("opacity-0", "pointer-events-none");
         }
     }
 
@@ -195,20 +208,36 @@ import { formatCurrency } from "../lib/utils";
 
             const el = document.createElement("div");
             el.className =
-                "flex gap-3 bg-white p-3 rounded-lg shadow-sm border border-gray-100 animate-fade-in";
+                "flex gap-3 bg-white p-3 rounded-lg shadow-sm border border-gray-100 animate-fade-in items-center";
             el.innerHTML = `
                 <img src="${item.imagen_url}" class="w-16 h-16 object-cover rounded-md" alt="${item.nombre}">
                 <div class="flex-1 min-w-0">
                     <h4 class="text-sm font-bold text-gray-800 truncate">${item.nombre}</h4>
-                    <p class="text-xs text-gray-500">${formatCurrency(item.precio)} x ${item.quantity}</p>
-                    <p class="text-sm font-bold text-primary-600 mt-1">${formatCurrency(item.precio * item.quantity)}</p>
+                    <p class="text-xs text-secondary-500 font-medium mb-1">${formatCurrency(item.precio)}</p>
+                    
+                    <div class="flex items-center gap-2">
+                         <button class="w-6 h-6 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors btn-decrease" data-id="${item.id}">-</button>
+                         <span class="text-sm font-bold w-4 text-center">${item.quantity}</span>
+                         <button class="w-6 h-6 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors btn-increase" data-id="${item.id}">+</button>
+                    </div>
                 </div>
-                <button class="text-red-400 hover:text-red-600 self-start" data-id="${item.id}" aria-label="Eliminar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
+                <div class="flex flex-col items-end gap-2">
+                    <p class="text-sm font-bold text-primary-600">${formatCurrency(item.precio * item.quantity)}</p>
+                    <button class="text-red-400 hover:text-red-600 btn-remove p-1" data-id="${item.id}" aria-label="Eliminar" title="Eliminar del carrito">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
             `;
 
-            el.querySelector("button")?.addEventListener("click", () => {
+            // Attach Listeners
+            el.querySelector(".btn-increase")?.addEventListener("click", () => {
+                // @ts-ignore
+                increaseItem(item);
+            });
+            el.querySelector(".btn-decrease")?.addEventListener("click", () => {
+                decreaseItem(item.id);
+            });
+            el.querySelector(".btn-remove")?.addEventListener("click", () => {
                 removeItem(item.id);
             });
 

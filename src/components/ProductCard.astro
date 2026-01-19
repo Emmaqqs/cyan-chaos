@@ -89,9 +89,49 @@ const { product } = Astro.props;
 </div>
 
 <script>
-    import { addItem } from "../store/cartStore";
+    import { addItem, cart } from "../store/cartStore";
 
     const btns = document.querySelectorAll(".add-to-cart-btn");
+
+    // Subscribe to cart to update UI on all cards
+    cart.subscribe((items) => {
+        const itemMap = items;
+
+        btns.forEach((btn) => {
+            const productCmd = (btn as HTMLElement).dataset.product;
+            if (!productCmd) return;
+            const product = JSON.parse(productCmd);
+            const inCartItem = itemMap[product.id];
+
+            // Find parent container to inject/update badge
+            const container = btn.closest(".group");
+            if (!container) return;
+
+            // Remove existing badge if any
+            const existingBadge = container.querySelector(".cart-qty-badge");
+            if (existingBadge) existingBadge.remove();
+
+            if (inCartItem && inCartItem.quantity > 0) {
+                // Create Badge overlay on Image
+                const badge = document.createElement("div");
+                badge.className =
+                    "cart-qty-badge absolute top-3 right-3 bg-primary-600 text-white text-xs font-bold px-2 py-1 rounded-full shadow-lg z-10 animate-scale-in";
+                badge.innerText = `${inCartItem.quantity} en canasta`;
+
+                const imgLink = container.querySelector("a");
+                if (imgLink) imgLink.appendChild(badge);
+
+                // Optional: Highlight button
+                btn.classList.add("bg-primary-200", "text-primary-800");
+                btn.classList.remove("bg-primary-100", "text-primary-700");
+            } else {
+                // Reset button style
+                btn.classList.remove("bg-primary-200", "text-primary-800");
+                btn.classList.add("bg-primary-100", "text-primary-700");
+            }
+        });
+    });
+
     btns.forEach((btn) => {
         btn.addEventListener("click", (e) => {
             e.preventDefault();
@@ -100,12 +140,12 @@ const { product } = Astro.props;
             );
             addItem(product);
 
-            // Visual feedback
+            // Temporary feedback handles by subscription now, but we can keep the checkmark animation on button
             const originalHTML = btn.innerHTML;
             btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-600"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
             setTimeout(() => {
                 btn.innerHTML = originalHTML;
-            }, 1000);
+            }, 800);
         });
     });
 </script>
