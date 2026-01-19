@@ -29,25 +29,12 @@ const { title = "Herbolaria Mística" } = Astro.props;
             class="bg-white/80 backdrop-blur-md border-b border-primary-100 sticky top-0 z-50 transition-all duration-300"
         >
             <div
-                class="container mx-auto px-4 py-4 flex justify-between items-center"
+                class="container mx-auto px-4 py-4 flex justify-between items-center relative"
             >
-                <!-- Logo - Hidden on mobile, visible on desktop -->
-                <a href="/" class="hidden md:flex items-center gap-3 group">
-                    <span
-                        class="text-2xl filter drop-shadow-sm group-hover:scale-110 transition-transform"
-                        >🌿</span
-                    >
-                    <h1
-                        class="text-2xl font-bold tracking-tight text-primary-900 font-display"
-                    >
-                        Herbolaria Mística
-                    </h1>
-                </a>
-
-                <!-- Hamburger Menu - Visible on mobile -->
+                <!-- Hamburger Menu - Visible on mobile (left) -->
                 <button
                     id="hamburgerMenu"
-                    class="md:hidden p-2 text-primary-700 hover:bg-primary-50 rounded-full transition-colors"
+                    class="md:hidden p-2 text-primary-700 hover:bg-primary-50 rounded-full transition-colors absolute left-4"
                     aria-label="Abrir menú"
                 >
                     <svg
@@ -84,6 +71,32 @@ const { title = "Herbolaria Mística" } = Astro.props;
                     </svg>
                 </button>
 
+                <!-- Logo - Centered on mobile, left on desktop -->
+                <a href="/" class="flex md:hidden items-center gap-2 group justify-center flex-1">
+                    <span
+                        class="text-2xl filter drop-shadow-sm group-hover:scale-110 transition-transform"
+                        >🌿</span
+                    >
+                    <h1
+                        class="text-xl font-bold tracking-tight text-primary-900 font-display"
+                    >
+                        Herbolaria Mística
+                    </h1>
+                </a>
+
+                <!-- Logo - Hidden on mobile, visible on desktop -->
+                <a href="/" class="hidden md:flex items-center gap-3 group">
+                    <span
+                        class="text-2xl filter drop-shadow-sm group-hover:scale-110 transition-transform"
+                        >🌿</span
+                    >
+                    <h1
+                        class="text-2xl font-bold tracking-tight text-primary-900 font-display"
+                    >
+                        Herbolaria Mística
+                    </h1>
+                </a>
+
                 <!-- Desktop Navigation -->
                 <nav class="hidden md:flex items-center gap-8">
                     <a
@@ -103,7 +116,7 @@ const { title = "Herbolaria Mística" } = Astro.props;
                     >
                 </nav>
 
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-4 absolute right-4 md:static">
                     <a
                         href="/admin"
                         class="hidden md:inline text-primary-600 hover:text-primary-800 font-medium transition-colors text-sm uppercase tracking-wider hover:underline underline-offset-4"
