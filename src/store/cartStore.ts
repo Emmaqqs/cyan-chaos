@@ -35,7 +35,9 @@ export const addItem = (product: Omit<CartItem, 'quantity'>) => {
     }
 };
 
-export const removeItem = (id: string | number) => {
+export const increaseItem = addItem; // Alias for clarity
+
+export const decreaseItem = (id: string | number) => {
     const existing = cart.get()[id];
     if (existing && existing.quantity > 1) {
         cart.setKey(id.toString(), {
@@ -43,8 +45,13 @@ export const removeItem = (id: string | number) => {
             quantity: existing.quantity - 1
         });
     } else {
+        // If 1, remove it
         cart.setKey(id.toString(), undefined);
     }
+};
+
+export const removeItem = (id: string | number) => {
+    cart.setKey(id.toString(), undefined);
 };
 
 export const clearCart = () => {
