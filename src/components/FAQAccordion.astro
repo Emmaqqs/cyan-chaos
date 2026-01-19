@@ -12,12 +12,12 @@ const { faqs } = Astro.props;
     {
         faqs && faqs.length > 0 ? (
             faqs.map((faq) => (
-                <details class="group bg-slate-50 p-4 rounded-lg [&_summary::-webkit-details-marker]:hidden border border-emerald-100/50">
-                    <summary class="flex cursor-pointer items-center justify-between gap-1.5 text-gray-900">
-                        <h4 class="font-medium text-emerald-900 group-open:text-emerald-700 transition-colors duration-300">
+                <details class="group bg-surface p-5 rounded-xl [&_summary::-webkit-details-marker]:hidden border border-primary-100 shadow-sm transition-all duration-300 hover:shadow-md open:bg-white open:ring-1 open:ring-primary-100">
+                    <summary class="flex cursor-pointer items-center justify-between gap-3 text-primary-900">
+                        <h4 class="font-medium text-primary-800 group-open:text-primary-600 transition-colors duration-300">
                             {faq.question}
                         </h4>
-                        <span class="relative size-5 shrink-0">
+                        <span class="relative size-5 shrink-0 text-primary-400 group-open:text-primary-600 transition-colors">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 class="absolute inset-0 size-5 opacity-100 group-open:opacity-0 transition-opacity duration-300"
@@ -49,7 +49,7 @@ const { faqs } = Astro.props;
                             </svg>
                         </span>
                     </summary>
-                    <div class="mt-4 leading-relaxed text-gray-700 text-sm animate-fade-in">
+                    <div class="mt-4 leading-relaxed text-primary-600/90 text-sm animate-fade-in pl-1">
                         {faq.answer}
                     </div>
                 </details>

@@ -1,18 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-fade-in: fade-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 
   @keyframes fade-in {
     0% {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(20px);
     }
+
     100% {
       opacity: 1;
       transform: translateY(0);
     }
   }
+
+  /* Premium Botanical Palette */
+  --color-primary-50: #f4f7f5;
+  --color-primary-100: #e3ebe6;
+  --color-primary-200: #c5d9cd;
+  --color-primary-300: #9cbda9;
+  --color-primary-400: #749d84;
+  --color-primary-500: #558167;
+  --color-primary-600: #416650;
+  --color-primary-700: #355241;
+  --color-primary-800: #2c4135;
+  --color-primary-900: #25362d;
+  --color-primary-950: #131d18;
+
+  --color-accent-50: #fbf8f3;
+  --color-accent-100: #f5f0e4;
+  --color-accent-200: #eaddc4;
+  --color-accent-300: #dec59d;
+  --color-accent-400: #d0a876;
+  --color-accent-500: #c68e55;
+  --color-accent-600: #ba7446;
+  --color-accent-700: #9b5c3b;
+  --color-accent-800: #7f4b36;
+  --color-accent-900: #673e2e;
+
+  --color-surface: #fdfcfb;
 }
 
 html {
