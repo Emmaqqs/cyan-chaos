@@ -20,6 +20,12 @@ const { title = "Herbolaria Mística" } = Astro.props;
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+            rel="stylesheet"
+        />
         <slot name="head" />
     </head>
     <body
@@ -72,7 +78,10 @@ const { title = "Herbolaria Mística" } = Astro.props;
                 </button>
 
                 <!-- Logo - Centered on mobile, left on desktop -->
-                <a href="/" class="flex md:hidden items-center gap-2 group justify-center flex-1">
+                <a
+                    href="/"
+                    class="flex md:hidden items-center gap-2 group justify-center flex-1"
+                >
                     <span
                         class="text-2xl filter drop-shadow-sm group-hover:scale-110 transition-transform"
                         >🌿</span
