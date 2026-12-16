@@ -1,43 +1,22 @@
-# Astro Starter Kit: Minimal
+# Cyan Chaos · Catálogo de productos
+
+Prototipo de tienda con **Astro, TypeScript y Supabase**. La persona que visita el catálogo puede consultar los productos, armar un carrito y preparar un mensaje de pedido para WhatsApp. La tienda también genera códigos QR.
+
+## Recorrido por el código
+
+- [Catálogo de muestra](src/data/mockProducts.ts) y [vista de producto](src/pages/product/%5Bid%5D.astro).
+- [Estado del carrito](src/store/cartStore.ts) y [preparación del pedido](src/components/CartDrawer.astro).
+- [Generador de códigos QR](src/components/QRCodeGenerator.astro) y [cliente de Supabase](src/lib/supabase.ts).
+
+## Desarrollo local
+
+Con Node.js y npm instalados, ejecuta desde la raíz del proyecto.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Abre la dirección que muestra Astro. Puedes recorrer el catálogo con los datos de ejemplo. Prueba añadir dos productos y modificar la cantidad de uno antes de preparar el mensaje.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Para persistir consultas, copia `.env.example` como `.env`, configura la URL y la clave pública de tu instancia de Supabase y revisa la tabla `contact_submissions`. Sin esa configuración, el cliente simulado no almacena los mensajes. El panel de administración es parte del prototipo.
